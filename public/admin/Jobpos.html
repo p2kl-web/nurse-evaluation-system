@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Ranking</title>
+  <link rel="stylesheet" href="../css/component.css">
+  <style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    }
+
+    .container {
+    max-width: 600px;
+    margin: 20px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    h1, h2 {
+    text-align: center;
+    }
+
+    form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    }
+
+    form input, form button {
+    padding: 10px;
+    font-size: 16px;
+    }
+
+    ul {
+    list-style-type: none;
+    padding: 0;
+    }
+
+    ul li {
+    background: #f4f4f9;
+    margin: 5px 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    }
+
+  </style>
+</head>
+<body>
+  <nav style="display:flex;gap:.5rem;justify-content:flex-end;padding:1rem;">
+    <a class="button0" href="index.html" style="text-decoration:none;padding:4px 12px;">Organisation tree</a>
+    <a class="button0" href="dashboard.html" style="text-decoration:none;padding:4px 12px;">Dashboard</a>
+    <a class="button0 logout" href="#" style="text-decoration:none;padding:4px 12px;">Logout</a>
+  </nav>
+  <div class="container">
+    <h1>Employee Ranking</h1>
+
+    <form id="employeeForm" style="margin-top: 1rem;">
+      <input class="inputbox" type="text" id="name" placeholder="Name" required>
+      <input class="inputbox" type="number" id="yearsOfExperience" placeholder="Years of Experience" required>
+      <button class="button0" type="submit">Add</button>
+    </form>
+
+    <h2>Ranked Employees</h2>
+    <ul id="employeeList"></ul>
+
+    <div id="editFormContainer" style="display: none;">
+    <h2>Edit Employee</h2>
+    <form id="editForm">
+        <input type="text" id="editName" placeholder="Name" required>
+        <input type="number" id="editYearsOfExperience" placeholder="Years of Experience" required>
+        <button type="submit">Update Employee</button>
+    </form>
+    </div>
+
+  </div>
+  <script src="js/Jobpos.js"></script>
+  <script src="/js/logout.js"></script>
+</body>
+</html>

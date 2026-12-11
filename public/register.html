@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="css/component.css">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(76,93,247,1) 28%, rgba(33,49,235,1) 86%);
+        }
+        .registerbox {
+            background: #fff;
+            border-radius: 1.5rem;
+            width: 80%;
+            max-width: 500px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .registerbox h1 { text-align: center; margin: 0 0 .5rem; }
+        .registerbox label { font-size: .9rem; }
+        .note { font-size: .85rem; color: #555; text-align: center; }
+    </style>
+</head>
+<body>
+    <form class="registerbox" novalidate>
+        <h1>Register (Ward Leader)</h1>
+        <label>Name<input class="inputbox" id="Name" autocomplete="name" required></label>
+        <label>Email<input class="inputbox" id="Email" type="email" autocomplete="email" required></label>
+        <label>Password<input class="inputbox" id="Password" type="password" autocomplete="new-password" minlength="6" required></label>
+        <label>Confirm password<input class="inputbox" id="Password2" type="password" autocomplete="new-password" required></label>
+        <label>Ward<input class="inputbox" id="ward" placeholder="Your ward name"></label>
+        <button class="button1" type="submit">Register</button>
+        <div class="note">After registering, the admin must assign you to a ward before you can log in.</div>
+        <a class="minilabel" href="login.html" style="text-align:center;">Back to login</a>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/js-md5@0.7.3/build/md5.min.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

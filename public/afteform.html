@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>t</title>
+    <link rel="stylesheet" href="css/component.css">
+    <style>
+        .t-body{
+            width: 80vw;
+            margin: 0 auto;
+        }
+        .box{
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem;
+            border-radius: 0.8rem;
+            background-color: white;
+            box-shadow: 0px 0px 10px#2828286b;
+            width: 100%;
+        }
+        .chart-container {
+            width: 20rem;
+            height: 20rem;
+            position: relative;
+        }
+
+        .chart {
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(
+                #4ff854 0% 70%,   /* Green for 70% */
+                #bdffb3 70% 100% /* Red for 30% */
+            );
+            border-radius: 50%;
+        }
+
+        .chart-label {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .chart-container .back{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            background-color: white;
+            width: 60%;
+            height: 60%;
+            border-radius: 100%;
+        }
+        .op h1{
+        }
+    </style>
+</head>
+<body>
+    <nav style="position: sticky;top:0;z-index: 1;background-color: white;box-shadow: 0px 0px 10px#2828286b;height: 3rem;padding: 1rem 0;margin-bottom: 4rem;">
+        <div style="display: flex;width: 80%;margin: 0 auto;justify-content: space-between;">
+            <h3>Evaluation result</h3>
+            <div style="display: flex;gap: 20px;">
+                <a href="index.html" style="color: black;text-decoration: none;">Index</a>
+                <a href="#" class="logout" style="color: black;text-decoration: none;">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="h" style="margin: 4rem auto;">
+        <h1 style="text-align: center;">
+            Evaluation result<br><span id="form-name"></span>
+        </h1>
+        <h3 style="text-align: center;" id="nurse-name"></h3>
+    </div>
+    <div class="chart-container" style="margin: 0 auto;">
+        <div class="chart"></div>
+        <div class="back">
+            <div class="chart-label" id="chart-label">
+                <h2></h2>
+            </div>
+        </div>
+    </div>
+    <h2 style="text-align: center;" id="pass-text"></h2>
+
+    <div class="op" id="parts" style="padding: 20px;display: grid;grid-template-columns: 1fr 1fr;gap: 1rem;width: 50%;margin: 3rem auto;border: 1px solid rgb(173, 173, 172);">
+        <h1 style="text-align: center;" class="head">Part</h1><h1 style="text-align: center;" class="tail">Score</h1>
+    </div>
+
+    <div style="width: 50%;margin: 0 auto;">
+        <h2>Should improve</h2>
+        <ul id="improve"></ul>
+        <h2>Development approach</h2>
+        <p id="development" style="white-space: pre-wrap;"></p>
+    </div>
+    <footer style="height: 3rem;"></footer>
+
+<script>
+    const esc = t => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
+    const result = JSON.parse(localStorage.getItem('lastResult') || 'null');
+    if (!result) {
+        window.location = 'index.html';
+    } else {
+        const percent = Math.round(result.percent);
+        const passed = percent >= result.pass;
+        document.getElementById('form-name').textContent = result.form;
+        document.getElementById('nurse-name').textContent = result.nurse;
+        document.querySelector('.chart-label h2').textContent = `You got ${percent}%`;
+        document.getElementById('pass-text').textContent = `${passed ? 'PASS' : 'NOT PASS'} (criteria ${result.pass}%)`;
+        document.getElementById('pass-text').style.color = passed ? '#1d8a2f' : '#c0392b';
+
+        const color = passed ? ['#4ff854', '#bdffb3'] : ['#f85a4f', '#ffc2b3'];
+        document.querySelector('.chart').style.background =
+            `conic-gradient(${color[0]} 0% ${percent}%, ${color[1]} ${percent}% 100%)`;
+
+        const parts = document.getElementById('parts');
+        const improve = document.getElementById('improve');
+        result.test.filter(t => t && typeof t === 'object' && Array.isArray(t.exam)).forEach((part, i) => {
+            const got = part.exam.reduce((n, ex) => n + (parseInt(ex.score) || 0), 0);
+            const max = part.exam.length * 2;
+            const p = max ? Math.round(got / max * 100) : 0;
+            parts.insertAdjacentHTML('beforeend',
+                `<h1 style="text-align: center;" class="head">Part ${i + 1}: ${esc(part['test-name'])}</h1>` +
+                `<h1 style="text-align: center;" class="tail">${p}%</h1>`);
+            part.exam.forEach(ex => {
+                if ((parseInt(ex.score) || 0) < 2) {
+                    improve.insertAdjacentHTML('beforeend',
+                        `<li>${esc(ex['exam-name'])}${ex.comment ? ' — <i>' + esc(ex.comment) + '</i>' : ''}</li>`);
+                }
+            });
+        });
+        if (!improve.children.length) improve.innerHTML = '<li>All items were completed. Well done!</li>';
+        document.getElementById('development').textContent = result.development || '-';
+    }
+</script>
+<script src="js/logout.js"></script>
+</body>
+</html>

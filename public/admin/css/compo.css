@@ -1,0 +1,22 @@
+.nur-box{
+    position: relative;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+.nur-box #nur-name{
+    position: absolute;
+    bottom: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.nur-box .toggle{
+    width: 90%;
+    height: 90%;
+}
+.nur-box .toggle svg{
+    height: 100%;
+    filter: drop-shadow(0 0 0.75rem rgba(36, 6, 12, 0.368));
+}

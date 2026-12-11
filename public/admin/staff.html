@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff accounts</title>
+    <link rel="stylesheet" href="/css/component.css">
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        nav { display: flex; gap: .5rem; justify-content: flex-end; margin-bottom: 1rem; }
+        nav a { text-decoration: none; padding: 4px 12px; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; }
+        th, td { border-bottom: 1px solid #ddd; padding: .6rem; text-align: left; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+        form label { display: flex; flex-direction: column; font-size: .9rem; }
+        .note { color: #555; font-size: .9rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="button0" href="index.html">Organisation tree</a>
+        <a class="button0" href="dashboard.html">Dashboard</a>
+        <a class="button0 logout" href="#">Logout</a>
+    </nav>
+    <h1>Staff accounts</h1>
+    <p class="note">
+        Head Nurse and Hospital executive accounts can log in and view the dashboard for every ward.
+        Admin accounts can also edit the organisation tree, forms and positions.
+        Branch-Heads and Ward Leaders are managed in the organisation tree.
+    </p>
+    <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+    </table>
+
+    <h2>Add account</h2>
+    <form id="add">
+        <label>Name<input class="inputbox" name="Name" required></label>
+        <label>Email<input class="inputbox" name="email" type="email" required></label>
+        <label>Password<input class="inputbox" name="password" type="password" minlength="6" required></label>
+        <label>Role
+            <select class="inputbox" name="role">
+                <option value="headnurse">Head Nurse</option>
+                <option value="executive">Hospital executive</option>
+                <option value="admin">Admin</option>
+            </select>
+        </label>
+        <button class="button1" type="submit">Add</button>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/js-md5@0.7.3/build/md5.min.js"></script>
+    <script>
+        const ROLE = { admin: 'Admin', headnurse: 'Head Nurse', executive: 'Hospital executive' };
+        const esc = t => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
+
+        async function load() {
+            const res = await fetch('/admin/staff', { credentials: 'include' });
+            if (!res.ok) { window.location = '/login.html'; return; }
+            const staff = await res.json();
+            document.getElementById('rows').innerHTML = staff.map(s => `<tr>
+                <td>${esc(s.Name)}</td><td>${esc(s.email)}</td><td>${ROLE[s.role] || esc(s.role)}</td>
+                <td><button class="button0" data-id="${s._id}">Delete</button></td></tr>`).join('');
+            document.querySelectorAll('#rows button').forEach(btn => btn.addEventListener('click', async () => {
+                if (!confirm('Delete this account?')) return;
+                const r = await fetch('/admin/staff/' + btn.dataset.id, { method: 'DELETE', credentials: 'include' });
+                if (!r.ok) alert(await r.text());
+                load();
+            }));
+        }
+
+        document.getElementById('add').addEventListener('submit', async e => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target));
+            data.password = md5(data.password);
+            const r = await fetch('/admin/staff', {
+                method: 'POST', credentials: 'include',
+                headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+            });
+            if (!r.ok) { alert(await r.text()); return; }
+            e.target.reset();
+            load();
+        });
+        load();
+    </script>
+    <script src="/js/logout.js"></script>
+</body>
+</html>

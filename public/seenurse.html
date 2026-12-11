@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EntryForm</title>
+    <link rel="stylesheet" href="css/component.css">
+    <style>
+        body{
+            min-width: 100vw;
+            min-height: 100vh;
+            background: rgb(76, 93, 247);
+            background: radial-gradient(circle at 90% 10%, rgba(76, 93, 247, 1) 10%, rgba(33, 49, 235, 1) 86%);
+        }
+        .header{
+            font-size: 1.7rem;
+            color: white;
+            padding: 3rem;
+            padding-bottom: 1.5rem;
+        }
+        .content{
+            background-color: white;
+            width: 100%;
+            height: calc(100vh - 201.6px);
+            display: grid;
+            grid-template-rows: 1fr 10fr;
+            align-items: center;
+            justify-items: center;
+        }
+        .head{
+            width: 90%;
+            height: 80%;
+        }
+        .src-container{
+            height: 100%;
+        }
+        .src-container .inputbox{
+            height: 100%;
+            padding-left: 3rem;
+        }
+        .toggle-src{
+            font-size: 1.4rem;
+        }
+        .Nurses{
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            align-items: center;
+            width:calc(100% - 2rem);
+            height: 100%;
+            margin-top: 1rem;
+            padding: 0.7rem 0;
+            gap: 0.7rem;
+            
+        }
+        
+        .nurse{
+            width: 95%;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            
+        }
+        .nurse:hover{
+            filter: brightness(80%);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Select the person</h1>
+    </div>
+    <div class="content">
+        <div class="head">
+            
+            <div class="src-container">
+                <span class="toggle-src">🧐</span>
+                <input type="text" class="inputbox" placeholder="Search ...">    
+            </div>
+                
+            
+        </div>
+        <div class="Nurses">
+            
+            
+        </div>
+    </div>
+    <div class="logo"></div>
+    <script src="js/logo.js"></script>
+    <script src="js/seenurse.js"></script>    
+    <script src="js/component.js" type="module"></script>
+
+</body>
+</html>

@@ -1,0 +1,444 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+body{
+    font-family:'Roboto',sans-serif;
+}
+
+.logo{
+    position: fixed;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1.5rem;
+    top: 1rem;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: 1rem;
+    
+}
+
+.inputbox{
+    padding: 4px 10px;
+    width: 100%;
+    height: 40px;
+    outline: none;
+    border: 1px solid #dee0e4;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    caret-color: #6c7af8;
+    box-shadow: 0px -4px 8px#ebebebe2;
+}
+.inputbox:focus{
+    outline: auto;
+    outline-color: #4c5df7;
+}
+.input-container{
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+.toggle-error{
+    display: none;
+}
+.toggle-error2{
+    display: none;
+}
+#errorbox .toggle-error{
+    display: inherit;
+    width: 1rem;
+    height: 1rem;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    border-radius: 0.5rem;
+    transform: translateY(-50%);
+    background-color: #da2f58;
+}
+#errorbox .toggle-error2{
+    display: inherit;
+    position: absolute;
+    font-size: 0.9rem;
+    right: 16px;
+    font-weight: bold;
+    color: white;
+    top: 50%;
+    transform: translateY(-50%);
+}
+#error{
+    outline: auto;
+    outline-color: #e56c89;
+    caret-color: #e56c89;
+    color: #e56c89;
+    background-color: #e4859b43;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    cursor: pointer;
+}
+.password-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.button0{
+    background-color: #000000;
+    width: max-content;
+    padding: 0.5rem;
+    font-weight: 600;
+    height:40px;
+    font-size: 1.1rem;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.button0:hover{
+    filter: brightness(80%);
+}
+
+.button1{
+    background-color: #2131eb;
+    width: 100%;
+    height:40px;
+    font-size: 1.1rem;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;   
+}
+.button1:hover{
+    filter: brightness(80%);
+}
+
+.button2{
+    background-color: white;
+    width: 100%;
+    height:40px;
+    font-size: 1.1rem;
+    border: none;
+    color: #2131eb;
+    border: 2px solid #2131eb;
+    border-radius: 6px;
+    cursor: pointer;   
+}
+.button2:hover{
+    filter: brightness(80%);
+}
+
+
+.dropdown-container{
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+.dropdown-container .inputbox{
+    position: relative;
+    padding-top: 0;
+    user-select: none; /* ไม่ให้เลือกข้อความ */
+    -webkit-user-select: none; /* สำหรับ Safari */
+    -moz-user-select: none; /* สำหรับ Firefox */
+    -ms-user-select: none; /* สำหรับ Internet Explorer */
+    cursor: default; /* เปลี่ยนเคอร์เซอร์ */
+}
+.dropdown-container .inputbox div{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 500;
+    text-shadow: 0px 4px 8px#ebebebe2;
+}
+.dropdown-container .inputbox #empty{
+    color: #a29d9d;
+}
+.dropdown-container .inputbox:hover{
+    filter: brightness(85%);
+}
+
+.dropfocus{
+    outline: auto;
+    outline-color: #4c5df7;
+}
+
+.dropdown-container .droplist{
+    display: none;
+    padding: 5px;
+    border-radius: 6px;
+    gap: 3px;
+    width: 100%;
+    height: 100px;
+    background-color: #ffffff;
+    position: absolute;
+    z-index: 1;
+    box-shadow: 0px 4px 8px#ebebebe2;
+    top: 110%;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+}
+
+.dropdown-container .droplist .dropmenu{
+    font-size: 0.9rem;
+    padding: 5px;
+    border-radius: 5px;
+    width: 100%;
+    background-color: #ffffff;
+    border: none;
+    text-align: start;
+    font-weight: 500;
+    cursor: pointer;
+    
+}
+.dropdown-container .droplist .dropmenu:hover{
+    filter: brightness(80%);
+}
+
+
+::-webkit-scrollbar {
+    width: 2px; /* ความกว้างของ scrollbar */
+    height: 2px; /* ความสูงของ scrollbar */
+}
+
+/* กำหนดสีพื้นหลังของ scrollbar */
+::-webkit-scrollbar-track {
+    background: transparent; /* สีพื้นหลัง */
+}
+
+/* กำหนดสีและสไตล์ของ scrollbar */
+::-webkit-scrollbar-thumb {
+    background-color: #f1f1f1; /* สีของ scrollbar */
+    border-radius: 6px; /* มุมโค้ง */
+    border: 3px transparent; /* ขอบด้านใน */
+}
+
+/* เปลี่ยนสีเมื่อ hover */
+::-webkit-scrollbar-thumb:hover {
+    background-color: #555; /* สีเมื่อ hover */
+}
+
+#dropping .droplist{
+    display: grid;
+}
+
+.toggle-drop{
+    transform: rotate(180deg) translateY(50%);
+    width: 1rem;
+    height: 1rem;
+    position: absolute;
+    top: 50%;
+    right: 10px;
+}
+#dropping .toggle-drop{
+    transform: rotate(0deg) translateY(-50%);
+    width: 1rem;
+    height: 1rem;
+    position: absolute;
+    top: 50%;
+    right: 10px;
+}
+.dropdown-container #notempty{
+    background-color: #939eff81;
+}
+
+#error .toggle-drop{
+    display: none;
+}
+
+.design-box0{
+    display: grid;
+    width: 80%;
+    height: max-content;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    grid-template-columns: 1fr 2fr;
+    box-shadow: 0px 0px 10px#2828286b;
+}
+.design-box1{
+    display: grid;
+    width: 100%;
+    height: max-content;
+    gap: 0.6rem;
+    position: relative;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    box-shadow: 2px 4px 10px#2828281c;
+    border: none;
+    background-color: #ffffff;
+}
+.design-box2{
+    gap: 0.8rem;
+    width: 100%;
+    height: max-content;
+    display: grid;
+    grid-template-rows: 1fr 3fr;
+}
+
+.design-box2 .head{
+    width: 85%;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.design-box2 .value{
+    width: 85%;
+    font-size: 1.2rem;
+    padding-left: 1rem;
+    color: #a29d9d;
+    
+}
+.design-box1:hover{
+    filter: drop-shadow(80%);
+}
+.design-box1 div{
+    font-size: 0.7rem;
+}
+.design-box1 .toggle{
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+}
+.design-box0 .toggle{
+    height: 100%;
+}
+.cirbutton{
+    width: 3rem;
+    height: 3rem;
+    cursor: pointer;
+    border: none;
+    background-color: #2131eb;
+    border-radius: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.cirbutton .toggle{
+    width: 80%;
+    font-size: 200%;
+}
+.cirbutton:hover{
+    filter: brightness(80%);
+}
+.src-container{
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+.toggle-src{
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+.src-container .inputbox{
+    padding-left: 2.7rem;
+}
+.src-container #not-empty{
+    background-color: #6c7af890;
+    color: #4c5df7;
+}
+
+.choice{
+    display: flex;
+    align-items: center;
+}
+.form-box{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.radio-button {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #4c5df7; /* สีขอบ */
+    border-radius: 50%;
+    margin-right: 8px;
+    position: relative;
+    background-color: white;
+}
+.form-choice{
+    display: flex;
+    justify-content: space-between;
+}
+.textarea{
+    min-height: 100px;
+}
+.choice input[type="radio"]:checked + .radio-button::before{
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: #4c5df7;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* สไตล์สำหรับหน้าจอโหลด */
+.loading-container {
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #0000006b;
+  }
+
+.spinner {
+  border: 6px solid #f3f3f3; /* สีพื้นของวงกลม */
+  border-top: 6px solid #2131eb; /* สีที่หมุน */
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite; /* การหมุน */
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.loading-text {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #ffffff;
+}
+.popup{
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  filter: blur(50%);
+  background-color: #3131318f;
+}
+.popup .popupback{
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.popup .content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 1rem;
+    transform: translate(-50%,-50%);
+    background-color: white;
+    padding: 1.5rem 1.5rem;
+    min-width: 25rem;
+}
